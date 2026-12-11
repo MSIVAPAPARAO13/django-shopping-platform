@@ -1,0 +1,24 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Delete {{ item.name }} | My App{% endblock %}
+
+{% block content %}
+    <div class="detail-breadcrumb">
+        <a href="{% url 'myapp:index' %}">Collection</a>
+        <span aria-hidden="true">/</span>
+        <a href="{% url 'myapp:detail' item.id %}">{{ item.name }}</a>
+        <span aria-hidden="true">/</span>
+        <span>Delete</span>
+    </div>
+
+    <section class="delete-confirm-card">
+        <p class="eyebrow">Please confirm</p>
+        <h1>Delete “{{ item.name }}”?</h1>
+        <p>This will permanently remove the item from your collection.</p>
+        <form method="post" class="delete-actions">
+            {% csrf_token %}
+            <button class="button danger-button" type="submit">Yes, delete item</button>
+            <a class="text-link" href="{% url 'myapp:detail' item.id %}">Cancel</a>
+        </form>
+    </section>
+{% endblock %}

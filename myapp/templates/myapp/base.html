@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Discover thoughtfully selected items in our catalog.">
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+    <title>{% block title %}Catalog | My App{% endblock %}</title>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand" href="{% url 'myapp:index' %}" aria-label="My App home">
+            <span class="brand-mark" aria-hidden="true">M</span>
+            <span>My<span class="brand-accent">App</span><small>THE ITEM COLLECTION</small></span>
+        </a>
+        <div class="nav-links">
+            <a href="{% url 'myapp:index' %}">Shop the collection</a>
+            <a href="{% url 'myapp:create_item' %}">Create Item</a>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <span>My App</span>
+        <span>Find something useful, delightful, and yours.</span>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

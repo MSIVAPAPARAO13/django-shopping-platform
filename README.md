@@ -1,4 +1,4 @@
-# django-shopping-platform
+﻿# django-shopping-platform
 
 A small Django application for managing and viewing items.
 
@@ -30,4 +30,3 @@ For deployments, set a private `DJANGO_SECRET_KEY` environment variable. The fal
 - `config/` — settings, URL routes, and ASGI/WSGI entry points
 - `myapp/` — application code, migrations, and templates
 - `db.sqlite3` — local development database created by migrations; it is not committed
-

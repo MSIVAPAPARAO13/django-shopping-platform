@@ -1,0 +1,68 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Catalog | My App{% endblock %}
+
+{% block content %}
+    <section class="hero page-heading">
+        <div class="hero-copy">
+            <p class="eyebrow">A little more lovely</p>
+            <h1>Find your next<br><em>everyday favorite.</em></h1>
+            <p class="hero-intro">A curated collection of useful, beautiful things made to bring a little joy to the everyday.</p>
+            <a class="button" href="#collection">Explore the collection <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <span class="hero-sun"></span>
+            <span class="hero-orbit"></span>
+            <span class="hero-label">GOOD FINDS<br>LIVE HERE</span>
+            <span class="hero-stem stem-one"></span>
+            <span class="hero-stem stem-two"></span>
+            <span class="hero-vase"></span>
+        </div>
+    </section>
+
+    <section id="collection" class="collection-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Made for your everyday</p>
+                <h2>Shop the collection</h2>
+            </div>
+            {% if item_list %}<p class="item-count">{{ item_list|length }} thoughtfully picked item{{ item_list|length|pluralize }}</p>{% endif %}
+        </div>
+
+    {% if item_list %}
+        <div class="item-grid">
+            {% for item in item_list %}
+                <article class="item-card">
+                    {% if item.image %}
+                        <a class="item-image-wrap" href="{% url 'myapp:detail' item.id %}" tabindex="-1" aria-hidden="true">
+                            <img src="{{ item.image.url }}" alt="" class="item-image" loading="lazy">
+                        </a>
+                    {% elif item.image_url %}
+                        <a class="item-image-wrap" href="{% url 'myapp:detail' item.id %}" tabindex="-1" aria-hidden="true">
+                            <img src="{{ item.image_url }}" alt="" class="item-image" loading="lazy">
+                        </a>
+                    {% else %}
+                        <a class="item-image-wrap image-placeholder" href="{% url 'myapp:detail' item.id %}" tabindex="-1" aria-hidden="true">
+                            <span>My<br>App</span>
+                        </a>
+                    {% endif %}
+                    <div class="item-card-body">
+                    <p class="item-category">THE EVERYDAY EDIT</p>
+                    <h3><a href="{% url 'myapp:detail' item.id %}">{{ item.name }}</a></h3>
+                    <p>{{ item.description|truncatewords:24 }}</p>
+                    <div class="item-card-bottom">
+                        <p class="price">${{ item.price|floatformat:2 }}</p>
+                        <a class="text-link" href="{% url 'myapp:detail' item.id %}">Discover <span aria-hidden="true">↗</span></a>
+                    </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <section class="empty-state" aria-live="polite">
+            <h2>No items available</h2>
+            <p>Your collection is taking shape. Check back soon for new finds.</p>
+        </section>
+    {% endif %}
+    </section>
+{% endblock %}

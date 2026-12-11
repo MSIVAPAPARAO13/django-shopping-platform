@@ -1,0 +1,36 @@
+
+
+{% extends 'myapp/base.html' %}
+
+{% block title %}{% if is_update %}Edit item{% else %}Add an item{% endif %} | My App{% endblock %}
+
+{% block content %}
+    <div class="detail-breadcrumb">
+        <a href="{% url 'myapp:index' %}">Collection</a>
+        <span aria-hidden="true">/</span>
+        <span>{% if is_update %}Edit item{% else %}Add an item{% endif %}</span>
+    </div>
+
+    <section class="item-form-card">
+        <p class="eyebrow">{% if is_update %}Update the collection{% else %}Grow your collection{% endif %}</p>
+        <h1>{% if is_update %}Edit item{% else %}Add a new item{% endif %}</h1>
+        <p class="form-intro">Enter the item details below. You can upload an image or provide an image URL.</p>
+
+        <form method="post" enctype="multipart/form-data" class="item-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <div class="form-field{% if field.errors %} has-errors{% endif %}">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}
+                    {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+            {% endfor %}
+            <div class="form-actions">
+                <button class="button" type="submit">{% if is_update %}Update item{% else %}Save item{% endif %} <span aria-hidden="true">→</span></button>
+                <a class="text-link" href="{% url 'myapp:index' %}">Cancel</a>
+            </div>
+        </form>
+    </section>
+{% endblock %}
