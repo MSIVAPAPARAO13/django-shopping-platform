@@ -1,0 +1,79 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}My Profile | My App{% endblock %}
+
+{% block content %}
+    <div class="detail-breadcrumb">
+        <a href="{% url 'myapp:index' %}">Collection</a>
+        <span aria-hidden="true">/</span>
+        <span>My Profile</span>
+    </div>
+
+    <article class="detail-layout profile-layout">
+        <div class="detail-visual profile-visual">
+            {% if profile.image %}
+                <img
+                    class="profile-image"
+                    src="{{ profile.image.url }}"
+                    alt="Profile picture for {{ profile_user.username }}"
+                >
+            {% else %}
+                <div class="profile-avatar" role="img" aria-label="Profile for {{ profile_user.username }}">
+                    {{ profile_user.username|slice:":1"|upper }}
+                </div>
+            {% endif %}
+            <span class="image-caption">MY APP ACCOUNT</span>
+        </div>
+
+        <div class="detail-info">
+            <p class="eyebrow">Account details</p>
+            <h1>{{ profile_user.username }}</h1>
+            <p class="detail-price">{{ profile_user.email|default:"No email provided" }}</p>
+            <div class="detail-rule"></div>
+
+            <h2>Profile information</h2>
+            <dl class="profile-details">
+                <div>
+                    <dt>Username</dt>
+                    <dd>{{ profile_user.username }}</dd>
+                </div>
+                <div>
+                    <dt>Email</dt>
+                    <dd>{{ profile_user.email|default:"No email provided" }}</dd>
+                </div>
+                <div>
+                    <dt>Location</dt>
+                    <dd>{{ profile.location|default:"No location provided" }}</dd>
+                </div>
+                <div>
+                    <dt>Member since</dt>
+                    <dd>{{ profile_user.date_joined|date:"F j, Y" }}</dd>
+                </div>
+                <div>
+                    <dt>Account status</dt>
+                    <dd>{% if profile_user.is_active %}Active{% else %}Inactive{% endif %}</dd>
+                </div>
+            </dl>
+
+            <form method="post" enctype="multipart/form-data" class="item-form profile-edit-form">
+                {% csrf_token %}
+                {% for field in profile_form %}
+                    <div class="form-field{% if field.errors %} has-errors{% endif %}">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                    </div>
+                {% endfor %}
+                <button class="button" type="submit">Save profile <span aria-hidden="true">→</span></button>
+            </form>
+
+            <div class="detail-actions">
+                <a class="button" href="{% url 'myapp:index' %}"><span aria-hidden="true">←</span> Back to collection</a>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="text-link profile-logout-button" type="submit">Log out</button>
+                </form>
+            </div>
+        </div>
+    </article>
+{% endblock %}

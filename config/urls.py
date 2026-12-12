@@ -19,10 +19,14 @@ from django.contrib import admin
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import include, path
+from users import views as user_views
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("myapp/", include("myapp.urls")),
+    path("users/", include("users.urls")),
+    path("logout", user_views.logout_view, name="logout"),
+    path("logout/", user_views.logout_view),
     path("", include(("myapp.urls", "myapp"), namespace="catalog")),
 ]
 

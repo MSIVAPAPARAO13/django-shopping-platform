@@ -42,7 +42,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     'myapp.apps.MyappConfig',  # Add this line to include your app's configuration
-         
+    'users.apps.UsersConfig'  # Add this line to include your app's configuration
 ]
 
 MIDDLEWARE = [
@@ -124,6 +124,10 @@ USE_TZ = True
 STATIC_URL = "static/"
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "catalog:index"
+LOGOUT_REDIRECT_URL = "catalog:index"
 
 
 # Email

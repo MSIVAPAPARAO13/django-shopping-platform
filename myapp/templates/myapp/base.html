@@ -17,9 +17,27 @@
         </a>
         <div class="nav-links">
             <a href="{% url 'myapp:index' %}">Shop the collection</a>
-            <a href="{% url 'myapp:create_item' %}">Create Item</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'myapp:create_item' %}">Create Item</a>
+                <a href="{% url 'profile' %}">{{ user.username }}</a>
+                <form method="post" action="{% url 'logout' %}" class="nav-logout">
+                    {% csrf_token %}
+                    <button type="submit">Log out</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Log in</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
         </div>
     </nav>
+
+    {% if messages %}
+        <section class="site-notifications" aria-label="Notifications">
+            {% for message in messages %}
+                <p class="site-notification" role="status">{{ message }}</p>
+            {% endfor %}
+        </section>
+    {% endif %}
 
     <main>
         {% block content %}{% endblock %}

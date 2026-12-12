@@ -1,4 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
 
 from myapp.forms import ItemForm
 from .models import Item
@@ -24,6 +25,7 @@ def item(request):
     item_list = Item.objects.all()
     return render(request, 'myapp/index.html', {'item_list': item_list})
 
+@login_required
 def create_item(request):
     if request.method == 'POST':
         form = ItemForm(request.POST, request.FILES)
@@ -37,6 +39,7 @@ def create_item(request):
         form = ItemForm()
 
     return render(request, 'myapp/item-form.html', {'form': form, 'is_update': False})
+@login_required
 def update_item(request, item_id):
     item = get_object_or_404(Item, id=item_id)
 
@@ -50,6 +53,7 @@ def update_item(request, item_id):
 
     return render(request, 'myapp/item-form.html', {'form': form, 'is_update': True})
 
+@login_required
 def delete_item(request, item_id):
     item = get_object_or_404(Item, id=item_id)
 
